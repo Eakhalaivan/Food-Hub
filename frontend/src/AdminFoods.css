@@ -1,0 +1,344 @@
+.admin-foods-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+  background: #f7f8fa;
+  box-sizing: border-box;
+}
+
+.admin-foods-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.admin-foods-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #222;
+}
+
+.admin-foods-header p {
+  margin: 6px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.admin-foods-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.refresh-food-button,
+.add-food-button {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.refresh-food-button {
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.add-food-button {
+  background: #ff4c24;
+  color: white;
+}
+
+.refresh-food-button svg,
+.add-food-button svg {
+  font-size: 18px;
+}
+
+.foods-error {
+  background: #ffe8e8;
+  color: #d00000;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.foods-loading {
+  background: white;
+  padding: 50px;
+  text-align: center;
+  border-radius: 10px;
+  color: #777;
+}
+
+.foods-table-container {
+  width: 100%;
+  background: white;
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.foods-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 900px;
+}
+
+.foods-table thead {
+  background: #f3f4f6;
+}
+
+.foods-table th {
+  padding: 15px;
+  text-align: left;
+  font-size: 13px;
+  color: #555;
+  font-weight: 700;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.foods-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #eeeeee;
+  color: #444;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.foods-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.food-item-image {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.no-image {
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  background: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 10px;
+  text-align: center;
+}
+
+.food-name {
+  font-weight: 600;
+  color: #222 !important;
+}
+
+.food-price {
+  font-weight: 700;
+  color: #ff4c24 !important;
+}
+
+.food-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-food-button,
+.delete-food-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.edit-food-button {
+  background: #fff4df;
+  color: #e49b00;
+}
+
+.delete-food-button {
+  background: #ffe7e7;
+  color: #e00000;
+}
+
+.no-foods {
+  text-align: center !important;
+  padding: 50px !important;
+  color: #999 !important;
+}
+
+@media (max-width: 768px) {
+  .admin-foods-page {
+    padding: 20px 15px;
+  }
+
+  .admin-foods-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .admin-foods-actions {
+    width: 100%;
+  }
+
+  .refresh-food-button,
+  .add-food-button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+.back-dashboard-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.back-dashboard-button:hover {
+  color: #ff4c24;
+}
+
+.back-dashboard-button svg {
+  font-size: 18px;
+}
+
+.admin-foods-title-section h1 {
+  margin: 0;
+}
+
+/* =========================================================
+   STOCK CONTROLS
+========================================================= */
+
+.stock-control-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.stock-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.stock-btn:hover {
+  background: #ff4c24;
+  color: #ffffff;
+  border-color: #ff4c24;
+}
+
+.stock-qty {
+  font-weight: 700;
+  font-size: 13px;
+  color: #0f172a;
+  min-width: 24px;
+  text-align: center;
+}
+
+.stock-qty.zero {
+  color: #ef4444;
+}
+
+.out-of-stock-pill {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  padding: 2px 6px;
+  border-radius: 12px;
+  text-align: center;
+  width: fit-content;
+}
+
+/* =========================================================
+   STATUS TOGGLE BUTTON
+========================================================= */
+
+.status-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.status-toggle-btn .status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-toggle-btn.available {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.status-toggle-btn.available .status-dot {
+  background: #16a34a;
+  box-shadow: 0 0 6px rgba(22, 163, 74, 0.6);
+}
+
+.status-toggle-btn.available:hover {
+  background: #bbf7d0;
+}
+
+.status-toggle-btn.unavailable {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.status-toggle-btn.unavailable .status-dot {
+  background: #dc2626;
+}
+
+.status-toggle-btn.unavailable:hover {
+  background: #fecaca;
+}

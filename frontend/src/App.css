@@ -1,0 +1,11 @@
+/* Main app container styling is centralized in index.css */
+.app {
+  max-width: 1280px;
+  width: 92%;
+  margin: 0 auto;
+}
+
+.admin-app-wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
