@@ -307,9 +307,14 @@ const FoodDetails = () => {
   ===================================================== */
 
   const getImageUrl = (src) => {
-    if (!src) return "";
+    if (!src) return "/images/foods/food_1.png";
 
     const value = String(src);
+
+    if (value.includes("cloudinary.com") || value.includes("food_")) {
+      const match = value.match(/food_(\d+)\.png/);
+      if (match) return `/images/foods/food_${match[1]}.png`;
+    }
 
     if (
       value.startsWith("http://") ||
@@ -322,17 +327,11 @@ const FoodDetails = () => {
     if (
       value.startsWith("data:") ||
       value.startsWith("/assets/") ||
-      value.startsWith("/src/")
+      value.startsWith("/src/") ||
+      value.startsWith("/images/")
     ) {
       return value;
     }
-
-    /*
-      If backend returns:
-      uploads/chicken.jpg
-      /uploads/chicken.jpg
-      chicken.jpg
-    */
 
     return `http://localhost:4000/uploads/${value.replace(
       /^\/+/,

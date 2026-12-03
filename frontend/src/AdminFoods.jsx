@@ -66,6 +66,11 @@ const AdminFoods = () => {
 
     imageValue = String(imageValue).trim();
 
+    if (imageValue.includes("cloudinary.com") || imageValue.includes("food_")) {
+      const match = imageValue.match(/food_(\d+)\.png/);
+      if (match) return `/images/foods/food_${match[1]}.png`;
+    }
+
     if (
       imageValue.startsWith("http://") ||
       imageValue.startsWith("https://")
@@ -578,7 +583,7 @@ const AdminFoods = () => {
                                 const fallbackImage =
                                   getStaticImage(
                                     item.name
-                                  );
+                                  ) || `/images/foods/food_${((Number(item.id || 1) - 1) % 32) + 1}.png`;
 
                                 if (
                                   fallbackImage &&

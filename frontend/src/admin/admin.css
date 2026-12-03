@@ -1,0 +1,406 @@
+.super-admin-layout {
+  display: flex;
+  min-height: calc(100vh - 42px);
+  background: #f1f5f9;
+  font-family: inherit;
+}
+
+.admin-side-menu {
+  width: 260px;
+  background: #111827;
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.admin-brand-header h2 {
+  font-size: 20px;
+  margin: 0 0 2px 0;
+  font-weight: 800;
+  color: #f9fafb;
+}
+
+.admin-brand-header small {
+  color: #9ca3af;
+  font-size: 11px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.admin-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-nav-btn {
+  background: transparent;
+  color: #9ca3af;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-nav-btn:hover {
+  background: #1f2937;
+  color: white;
+}
+
+.admin-nav-btn.active {
+  background: #ef4444;
+  color: white;
+}
+
+.admin-main-panel {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.admin-view-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px 0;
+}
+
+.admin-view-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 24px 0;
+}
+
+.admin-metric-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.metric-box {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.metric-box span {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.metric-box h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 8px 0;
+}
+
+.trend-pos {
+  color: #10b981;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.admin-table th {
+  background: #f8fafc;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  color: #334155;
+}
+
+.badge-active {
+  background: #ecfdf5;
+  color: #059669;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.badge-status-order {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.badge-role {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.badge-role.admin { background: #fee2e2; color: #dc2626; }
+.badge-role.restaurant { background: #fef3c7; color: #d97706; }
+.badge-role.delivery { background: #e0e7ff; color: #4338ca; }
+.badge-role.customer { background: #ecfdf5; color: #059669; }
+
+.promo-create-form {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+
+.promo-create-form h3 {
+  margin: 0 0 14px 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.promo-inputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.promo-inputs input {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.btn-add-promo {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.badge-ticket.open { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+.badge-ticket.resolved { background: #ecfdf5; color: #059669; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+
+.btn-resolve {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.finance-ledger-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  max-width: 600px;
+}
+
+.ledger-stats {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ledger-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.ledger-stat.highlight {
+  font-size: 18px;
+  font-weight: 800;
+  color: #10b981;
+  border-bottom: none;
+}
+
+
+/* ADMIN EXPANSIONS */
+.badge-inactive {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.btn-action-small {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.btn-suspend {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.btn-unblock {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+/* ORDERS FILTER */
+.orders-admin-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+.admin-search-input {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  max-width: 480px;
+}
+.status-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-pill.active {
+  background: #0f172a;
+  color: white;
+  border-color: #0f172a;
+}
+
+/* SUBSCRIPTION PLANS */
+.subscription-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+.plan-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.plan-fee {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 10px 0;
+}
+.plan-comm {
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.plan-features {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* TAX SETTINGS */
+.tax-config-card {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  max-width: 600px;
+}
+.tax-inputs-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.tax-inputs-row label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 4px;
+}
+.tax-inputs-row input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  width: 120px;
+}
+.btn-save-tax {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* REVIEW MODERATION */
+.mod-actions {
+  display: flex;
+  gap: 8px;
+}
+.btn-mod-approve {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-mod-flag {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

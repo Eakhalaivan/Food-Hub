@@ -1,25 +1,197 @@
 .header {
     width: 100%;
-    height: 34vw;
-    min-height: 500px;
+    min-height: 85vh;
+    height: 88vh;
+    max-height: 900px;
     margin: 0;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.58),
-            rgba(0, 0, 0, 0.25),
-            rgba(0, 0, 0, 0.05)
-        ),
-        url('../../assets/header_img.png') no-repeat center;
-
-    background-size: cover;
-    background-position: center;
-
+    background: #0b1120;
     position: relative;
     overflow: hidden;
+    border-radius: 0 0 32px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
 
-    border-radius: 0 0 18px 18px;
+/* ================================
+   HERO VIDEO BACKGROUND & OVERLAYS
+================================ */
+
+.hero-bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 17, 32, 0.55) 0%,
+        rgba(11, 17, 32, 0.08) 35%,
+        rgba(11, 17, 32, 0.15) 65%,
+        rgba(11, 17, 32, 0.85) 100%
+    );
+    pointer-events: none;
+}
+
+/* TOP STATUS & PLAYBACK BAR */
+.hero-video-top-bar {
+    position: absolute;
+    top: 24px;
+    left: 6vw;
+    right: 6vw;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: auto;
+}
+
+.hero-now-playing-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+.live-rec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+    animation: livePulse 1.5s infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.badge-video-tag {
+    background: rgba(255, 76, 36, 0.25);
+    color: #ff7849;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.badge-video-title {
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+.hero-playback-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-playback-toggle {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-playback-toggle:hover {
+    background: rgba(255, 76, 36, 0.85);
+    border-color: #ff4c24;
+}
+
+/* DISH DESCRIPTION */
+.hero-dish-description {
+    font-size: 14px;
+    color: #e2e8f0;
+    max-width: 520px;
+    line-height: 1.6;
+    margin: 8px 0 16px 0;
+}
+
+/* BOTTOM SWITCHER CAROUSEL */
+.hero-video-switcher-container {
+    position: absolute;
+    bottom: 24px;
+    right: 6vw;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.switcher-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.switcher-pills-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.switcher-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.switcher-pill:hover {
+    background: rgba(30, 41, 59, 0.9);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.switcher-pill.active {
+    background: #ff4c24;
+    color: white;
+    border-color: #ff4c24;
+    box-shadow: 0 4px 12px rgba(255, 76, 36, 0.35);
+}
+
+.pill-playing-dot {
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    margin-left: 2px;
 }
 
 
@@ -29,6 +201,7 @@
 
 .header-contents {
     position: absolute;
+    z-index: 5;
 
     display: flex;
     flex-direction: column;
@@ -588,16 +761,7 @@
     width: 100%;
     min-height: 620px;
     margin: 0;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.78) 0%,
-            rgba(0, 0, 0, 0.55) 45%,
-            rgba(0, 0, 0, 0.15) 100%
-        ),
-        url("../../assets/header_img.png") no-repeat center;
-    background-size: cover;
-    background-position: center;
+    background: #0b1120;
     position: relative;
 }
 

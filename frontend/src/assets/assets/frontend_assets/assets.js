@@ -2,19 +2,16 @@
 // CLOUDINARY BASE URLS
 // ======================================================
 
-const cloudinaryAssetBase =
-  "https://res.cloudinary.com/s6chjv3q/image/upload/tomato-food-app/old-assets";
-
-const cloudinaryFoodBase =
-  "https://res.cloudinary.com/s6chjv3q/image/upload/tomato-food-app/old-food-images";
+const cloudinaryAssetBase = "/images/foods";
+const cloudinaryFoodBase = "/images/foods";
 
 
 // ======================================================
 // GENERAL ASSETS - CLOUDINARY
 // ======================================================
 
-const basket_icon = `${cloudinaryAssetBase}/basket_icon.png`;
 const logo = `${cloudinaryAssetBase}/logo.png`;
+const basket_icon = `${cloudinaryAssetBase}/basket_icon.png`;
 const header_img = `${cloudinaryAssetBase}/header_img.png`;
 const search_icon = `${cloudinaryAssetBase}/search_icon.png`;
 

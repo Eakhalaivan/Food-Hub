@@ -71,10 +71,16 @@ const FoodItem = ({
 
   const getImageUrl = (imagePath) => {
     if (!imagePath) {
-      return "";
+      const fallbackNum = id ? ((Number(id) - 1) % 32) + 1 : 1;
+      return `/images/foods/food_${fallbackNum}.png`;
     }
 
     const path = String(imagePath).trim();
+
+    if (path.includes("cloudinary.com") || path.includes("food_")) {
+      const match = path.match(/food_(\d+)\.png/);
+      if (match) return `/images/foods/food_${match[1]}.png`;
+    }
 
     if (
       path.startsWith("http://") ||
@@ -86,7 +92,8 @@ const FoodItem = ({
 
     if (
       path.startsWith("/assets/") ||
-      path.startsWith("/src/")
+      path.startsWith("/src/") ||
+      path.startsWith("/images/")
     ) {
       return path;
     }
@@ -146,8 +153,11 @@ const FoodItem = ({
             src={imageUrl}
             alt={name || "Food"}
             draggable="false"
+            loading="lazy"
             onError={(event) => {
-              event.currentTarget.style.display = "none";
+              event.currentTarget.onerror = null;
+              const fallbackNum = id ? ((Number(id) - 1) % 32) + 1 : 1;
+              event.currentTarget.src = `/images/foods/food_${fallbackNum}.png`;
             }}
           />
         ) : (

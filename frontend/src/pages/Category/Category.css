@@ -710,3 +710,213 @@
     margin-top: 15px;
   }
 }
+
+
+/* =========================================
+   TOP NAV / BREADCRUMB BAR
+========================================= */
+
+.category-top-nav-bar {
+  max-width: 1250px;
+  margin: 18px auto 0;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.category-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-back-btn:hover {
+  background: #FFF1E5;
+  border-color: #FED7AA;
+  color: #FF6500;
+  transform: translateX(-3px);
+}
+
+.category-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.crumb-link {
+  color: #64748B;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.crumb-link:hover {
+  color: #FF6500;
+  text-decoration: underline;
+}
+
+.crumb-sep {
+  color: #CBD5E1;
+}
+
+.crumb-active {
+  color: #FF6500;
+  font-weight: 700;
+}
+
+/* =========================================
+   INTERACTIVE CATEGORY SWITCHER PILLS
+========================================= */
+
+.category-switcher-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px auto 16px;
+  max-width: 900px;
+}
+
+.category-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #F8FAFC;
+  border: 1.2px solid #E2E8F0;
+  border-radius: 9999px;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-pill-btn:hover {
+  background: #FFF1E5;
+  border-color: #FED7AA;
+  color: #FF6500;
+  transform: translateY(-1px);
+}
+
+.category-pill-btn.active {
+  background: #FF6500;
+  border-color: #FF6500;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.3);
+}
+
+.category-pill-btn .pill-icon {
+  font-size: 14px;
+}
+
+/* =========================================
+   CATEGORY SEARCH BAR
+========================================= */
+
+.category-search-bar {
+  position: relative;
+  max-width: 440px;
+  margin: 16px auto 0;
+}
+
+.category-search-bar .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #94A3B8;
+  pointer-events: none;
+}
+
+.category-search-bar input {
+  width: 100%;
+  height: 44px;
+  padding: 0 40px 0 40px;
+  background: #F8FAFC;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 9999px;
+  font-size: 14px;
+  color: #1E293B;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.category-search-bar input:focus {
+  background: #ffffff;
+  border-color: #FF6500;
+  box-shadow: 0 0 0 3px rgba(255, 101, 0, 0.12);
+}
+
+.clear-search-btn {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: #E2E8F0;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+}
+
+.btn-show-all-cats {
+  margin-top: 16px;
+  background: #FF6500;
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-show-all-cats:hover {
+  background: #E05300;
+  box-shadow: 0 4px 12px rgba(255, 101, 0, 0.35);
+}
+
+.btn-cta-explore-home {
+  background: #FF6500;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.28);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btn-cta-explore-home:hover {
+  background: #E05300;
+  box-shadow: 0 6px 18px rgba(255, 101, 0, 0.4);
+  transform: translateY(-1px);
+}

@@ -1,0 +1,816 @@
+/* ==========================================================================
+   OFFICIAL TAX INVOICE & BILL OF SUPPLY MODAL STYLESHEET
+   ========================================================================== */
+
+.tax-invoice-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  animation: invFadeIn 0.25s ease-out forwards;
+}
+
+@keyframes invFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tax-invoice-modal-sheet {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 780px;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  animation: invSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+}
+
+@keyframes invSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   TOP ACTIONS CLUSTER (NO-PRINT)
+   ========================================================================== */
+
+.invoice-top-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.invoice-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+
+.text-emerald {
+  color: #059669;
+}
+
+.top-actions-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-invoice-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn-invoice-action.thermal {
+  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.btn-invoice-action.thermal:hover {
+  background: #ea580c;
+  color: #ffffff;
+  border-color: #ea580c;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+}
+
+.btn-invoice-action.print {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.btn-invoice-action.print:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.btn-invoice-close-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-invoice-close-circle:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* ==========================================================================
+   DOCUMENT BODY CONTAINER
+   ========================================================================== */
+
+.tax-invoice-document-body {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   HEADER: BRANDING & INVOICE IDENTIFIERS
+   ========================================================================== */
+
+.invoice-document-header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 2px solid #0f172a;
+}
+
+.brand-ident-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-logo-lockup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-main-text {
+  font-size: 26px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.6px;
+  line-height: 1;
+}
+
+.brand-orange-accent {
+  color: #ff6500;
+}
+
+.brand-legal-entity {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.6px;
+}
+
+.brand-registered-address {
+  font-size: 12px;
+  color: #475569;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.brand-tax-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tax-tag {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+/* RIGHT: INVOICE META */
+.invoice-meta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 10px;
+}
+
+.invoice-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.invoice-title-block h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 1px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.supply-type-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #059669;
+}
+
+.meta-key-value-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.meta-line {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.meta-lbl {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.meta-val {
+  color: #0f172a;
+}
+
+.meta-val.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.meta-val.mono-highlight {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #fff7ed;
+  color: #c2410c;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #fed7aa;
+}
+
+/* ==========================================================================
+   PARTY DETAILS GRID: SUPPLIER & CUSTOMER
+   ========================================================================== */
+
+.invoice-party-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.party-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.party-header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #64748b;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 6px;
+}
+
+.party-icon {
+  color: #ff6500;
+}
+
+.party-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.party-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+}
+
+.party-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.party-address {
+  font-size: 11.5px;
+  color: #475569;
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+}
+
+.party-stat-line {
+  display: flex;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.party-stat-line strong {
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   ITEMS TABLE (STRICT EXPLICIT COLUMN WIDTHS & ALIGNMENTS)
+   ========================================================================== */
+
+.invoice-items-table-section {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tax-invoice-strict-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  border-top: 1.5px solid #0f172a;
+  border-bottom: 1.5px solid #0f172a;
+}
+
+.tax-invoice-strict-table thead tr {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.tax-invoice-strict-table th {
+  padding: 9px 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* EXPLICIT PERCENTAGE COLUMN WIDTHS FOR STRICT ALIGNMENT */
+.col-sl {
+  width: 6%;
+  text-align: center;
+}
+
+.col-desc {
+  width: 44%;
+  text-align: left;
+}
+
+.col-sac {
+  width: 14%;
+  text-align: center;
+}
+
+.col-qty {
+  width: 10%;
+  text-align: center;
+}
+
+.col-rate {
+  width: 13%;
+  text-align: right;
+}
+
+.col-total {
+  width: 13%;
+  text-align: right;
+}
+
+.tax-invoice-strict-table tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tax-invoice-strict-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.tax-invoice-strict-table td {
+  padding: 10px 12px;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.item-name-text {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.item-variant-text {
+  display: block;
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   FINANCIAL BREAKDOWN (ALIGNED FLUSH TO RIGHT)
+   ========================================================================== */
+
+.invoice-financial-summary-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* WORDS & LEGAL LEFT COL */
+.financial-words-declaration-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.words-amount-box {
+  background: #f8fafc;
+  border-left: 3px solid #ff6500;
+  padding: 10px 14px;
+  border-radius: 6px;
+}
+
+.words-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #64748b;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.words-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  font-style: italic;
+}
+
+.compliance-stamp-box {
+  border: 1px dashed #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.compliance-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #059669;
+}
+
+.compliance-legal-text {
+  font-size: 10px;
+  color: #64748b;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.reverse-charge-line {
+  font-size: 10.5px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+/* TOTALS BLOCK RIGHT COL */
+.financial-totals-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.totals-line-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.tot-lbl {
+  font-weight: 500;
+}
+
+.tot-val {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.discount-row {
+  color: #059669;
+}
+
+.discount-row .tot-val {
+  color: #059669;
+}
+
+.tax-line {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.totals-grand-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #0f172a;
+  padding-top: 10px;
+  margin-top: 6px;
+}
+
+.grand-label-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.grand-label-col strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.grand-label-col small {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.grand-price-val {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ff6500;
+}
+
+/* ==========================================================================
+   PAYMENT STATUS STRIP
+   ========================================================================== */
+
+.invoice-payment-status-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.payment-receipt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #059669;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.payment-meta-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #065f46;
+  flex-wrap: wrap;
+}
+
+.meta-sep {
+  opacity: 0.4;
+}
+
+.txn-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+/* ==========================================================================
+   BOTTOM ACTIONS TOOLBAR (NO-PRINT)
+   ========================================================================== */
+
+.invoice-bottom-actions-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-left-info small {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.toolbar-right-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-footer-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-footer-action.thermal {
+  background: linear-gradient(135deg, #ff6500 0%, #e05300 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 101, 0, 0.3);
+}
+
+.btn-footer-action.thermal:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 101, 0, 0.4);
+}
+
+.btn-footer-action.print {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.btn-footer-action.print:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.btn-footer-action.close {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.btn-footer-action.close:hover {
+  background: #cbd5e1;
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .tax-invoice-modal-overlay {
+    padding: 12px;
+  }
+
+  .tax-invoice-document-body {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .invoice-document-header {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .invoice-meta-col {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .meta-line {
+    justify-content: flex-start;
+  }
+
+  .invoice-party-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-financial-summary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-top-actions-bar,
+  .invoice-bottom-actions-toolbar {
+    padding: 12px 18px;
+  }
+
+  .toolbar-right-btns {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+/* ==========================================================================
+   OFFICIAL HIGH-QUALITY PRINT STYLES (@MEDIA PRINT)
+   ========================================================================== */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .tax-invoice-document-body,
+  .tax-invoice-document-body * {
+    visibility: visible;
+  }
+
+  .tax-invoice-document-body {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .tax-invoice-modal-overlay {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .tax-invoice-modal-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

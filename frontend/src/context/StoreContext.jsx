@@ -5,13 +5,21 @@ import React, {
 } from "react";
 
 import axios from "axios";
+import { food_list as staticFoodList } from "../assets/assets/frontend_assets/assets";
 
 export const StoreContext = createContext(null);
 
 const API_URL = "http://localhost:4000/api";
 
+const initialFoods = (staticFoodList || []).map((it) => ({
+  ...it,
+  id: String(it._id || it.id),
+  stock_quantity: 50,
+  availability: true,
+}));
+
 const StoreContextProvider = ({ children }) => {
-  const [food_list, setFoodList] = useState([]);
+  const [food_list, setFoodList] = useState(initialFoods);
   const [loading, setLoading] = useState(true);
 
   // =========================
@@ -48,13 +56,22 @@ const StoreContextProvider = ({ children }) => {
         `${API_URL}/items`
       );
 
-      const dbItems = Array.isArray(response.data)
-        ? response.data
-        : response.data?.items || [];
+      const rawData = response.data;
+      let dbItems = Array.isArray(rawData)
+        ? rawData
+        : Array.isArray(rawData?.data)
+        ? rawData.data
+        : Array.isArray(rawData?.items)
+        ? rawData.items
+        : [];
+
+      if (!dbItems || dbItems.length === 0) {
+        dbItems = initialFoods;
+      }
 
       console.log(
         "DATABASE ITEMS:",
-        dbItems
+        dbItems.length
       );
 
       // =========================
@@ -140,10 +157,18 @@ const StoreContextProvider = ({ children }) => {
             description:
               item.description || "",
 
-            image:
-              item.image ||
-              imageList[0] ||
-              "",
+            image: (() => {
+              const rawImg = item.image || imageList[0] || "";
+              if (!rawImg) return `/images/foods/food_${((Number(item.id || 1) - 1) % 32) + 1}.png`;
+              if (rawImg.includes("cloudinary.com") || rawImg.includes("food_")) {
+                const match = rawImg.match(/food_(\d+)\.png/);
+                if (match) return `/images/foods/food_${match[1]}.png`;
+              }
+              if (rawImg.startsWith("http://localhost:4000/uploads/")) {
+                return `/images/foods/${rawImg.replace("http://localhost:4000/uploads/", "")}`;
+              }
+              return rawImg;
+            })(),
 
             images: imageList,
 
@@ -211,7 +236,7 @@ const StoreContextProvider = ({ children }) => {
         error
       );
 
-      setFoodList([]);
+      setFoodList((prev) => (prev && prev.length > 0 ? prev : initialFoods));
     } finally {
       setLoading(false);
     }
@@ -254,7 +279,7 @@ const StoreContextProvider = ({ children }) => {
 
   const addToCart = (itemId) => {
     const id = String(itemId);
-    const item = food_list.find((f) => String(f.id) === id);
+    const item = food_list.find((f) => String(f.id || f._id) === id);
 
     if (item) {
       if (Number(item.stock_quantity || 0) <= 0) {
@@ -354,7 +379,7 @@ const StoreContextProvider = ({ children }) => {
     return food_list.reduce(
       (total, item) => {
         const id =
-          String(item.id);
+          String(item.id || item._id);
 
         const quantity =
           Number(

@@ -737,7 +737,7 @@ const AdminDashboard = () => {
           <div className="lock-icon-circle">🛡️</div>
           <h2>Admin Access Required</h2>
           <p>
-            You must be logged in with an Administrator account to view and manage the Tomato Admin Dashboard.
+            You must be logged in with an Administrator account to view and manage the FoodHub Admin Dashboard.
           </p>
 
           <div className="admin-credentials-reminder">
@@ -789,7 +789,7 @@ const AdminDashboard = () => {
           </div>
 
           <div>
-            <h2>Tomato</h2>
+            <h2>FoodHub</h2>
 
             <span>
               Admin Panel

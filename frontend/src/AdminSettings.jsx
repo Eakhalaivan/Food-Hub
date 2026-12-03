@@ -4,10 +4,10 @@ import AdminBackButton from "./AdminBackButton";
 
 const AdminSettings = () => {
   const [restaurantName, setRestaurantName] =
-    useState("Tomato Food");
+    useState("FoodHub");
 
   const [email, setEmail] =
-    useState("admin@tomato.com");
+    useState("admin@foodhub.com");
 
   const [phone, setPhone] =
     useState("9876543210");

@@ -5,7 +5,8 @@
   margin: 0 auto;
 }
 
-.admin-app-wrapper {
+.admin-app-wrapper,
+.portal-app-wrapper {
   width: 100%;
   min-height: 100vh;
 }

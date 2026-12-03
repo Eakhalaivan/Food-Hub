@@ -29,7 +29,7 @@ const AdminGuard = ({ children }) => {
           <div className="lock-icon-circle">🛡️</div>
           <h2>Admin Access Required</h2>
           <p>
-            You must be logged in with an Administrator account to view and manage the Tomato Admin Dashboard.
+            You must be logged in with an Administrator account to view and manage the FoodHub Admin Dashboard.
           </p>
 
           <div className="admin-credentials-reminder">
@@ -42,12 +42,7 @@ const AdminGuard = ({ children }) => {
             <button
               type="button"
               className="btn-admin-login-lock"
-              onClick={() => {
-                navigate("/");
-                setTimeout(() => {
-                  window.dispatchEvent(new CustomEvent("openLogin"));
-                }, 150);
-              }}
+              onClick={() => navigate("/login?portal=admin")}
             >
               Sign In as Admin →
             </button>

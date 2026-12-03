@@ -1,0 +1,982 @@
+/* ========================================================
+   FOODHUB – LUXURY RESTAURANT AUTHENTICATION PORTAL
+   Matches exact reference design from media_1794823341854_9489f1a1.jpg
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Satisfy&display=swap');
+
+:root {
+  --food-orange-pri: #FF6500;
+  --food-orange-deep: #E94E00;
+  --food-orange-gradient: linear-gradient(90deg, #FF6500 0%, #F55300 50%, #E94E00 100%);
+  --food-gold: #FFB703;
+  --food-gold-amber: #FF9E00;
+  --food-cream-bg: #FAF5EE;
+  --food-card-bg: rgba(255, 255, 255, 0.96);
+  --food-navy-dark: #111B32;
+  --food-slate-text: #697386;
+  --food-border: #E5E7EB;
+  --food-peach-light: #FFF1E5;
+}
+
+/* ========================================================
+   BASE VIEWPORT & WRAPPER
+   ======================================================== */
+
+.exact-auth-viewport {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background-color: var(--food-cream-bg);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Floating Return Back Button (Top Left) */
+.exact-floating-back-btn {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 14, 10, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exact-floating-back-btn:hover {
+  background: rgba(255, 101, 0, 0.95);
+  border-color: var(--food-orange-pri);
+  box-shadow: 0 8px 24px rgba(255, 101, 0, 0.4);
+}
+
+.exact-floating-back-btn .back-arrow-icon {
+  color: #ffffff;
+}
+
+/* Top Right Language Selector Pill */
+.exact-lang-selector-pill {
+  position: absolute;
+  top: 24px;
+  right: 36px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.2px solid #E5E7EB;
+  border-radius: 9999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--food-navy-dark);
+  box-shadow: 0 4px 12px rgba(17, 27, 50, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.exact-lang-selector-pill:hover {
+  border-color: #D1D5DB;
+  box-shadow: 0 6px 16px rgba(17, 27, 50, 0.08);
+}
+
+.lang-globe-icon {
+  color: var(--food-slate-text);
+}
+
+.lang-arrow {
+  color: var(--food-slate-text);
+}
+
+/* ========================================================
+   SPLIT VIEWPORT LAYOUT
+   Left: 55fr (Dark Culinary Hero Stage with Biryani & Gold Arch)
+   Right: 45fr (Warm Ivory Background with Floating Luxury Card)
+   ======================================================== */
+
+.exact-auth-split-wrapper {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ========================================================
+   LEFT COLUMN: BRAND HERO & CULINARY ARTWORK
+   ======================================================== */
+
+.exact-auth-left-pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 28px 44px 24px 48px;
+  box-sizing: border-box;
+  background-color: #0b0906;
+  background-image: url('/auth-hero-seamless.jpg');
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* Sweeping Golden Arc Border dividing left from right */
+.exact-auth-left-pane::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at right, rgba(255, 183, 3, 0.45) 0%, rgba(255, 101, 0, 0.25) 35%, transparent 75%);
+  box-shadow: inset -4px 0 16px rgba(255, 158, 0, 0.35);
+  z-index: 10;
+}
+
+/* Floating Ambient Particles */
+.ambient-particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.particle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 183, 3, 0.8) 0%, rgba(255, 101, 0, 0.2) 70%, transparent 100%);
+  filter: blur(1.5px);
+}
+
+.particle-dot.p1 {
+  width: 14px;
+  height: 14px;
+  top: 25%;
+  left: 18%;
+}
+
+.particle-dot.p2 {
+  width: 20px;
+  height: 20px;
+  top: 45%;
+  left: 32%;
+}
+
+.particle-dot.p3 {
+  width: 12px;
+  height: 12px;
+  top: 60%;
+  left: 12%;
+}
+
+/* Top Left Brand Row inside Left Hero */
+.exact-left-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 15;
+}
+
+.exact-chef-hat-icon-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.svg-hat-white {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+.exact-brand-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.exact-brand-name {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.exact-brand-name .exact-hub-accent {
+  color: var(--food-orange-pri);
+}
+
+.exact-brand-motto {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+/* Hero Typography Block */
+.exact-left-hero-copy {
+  margin-top: 0;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 15;
+  max-width: 490px;
+}
+
+.exact-script-welcome {
+  display: inline-block;
+  font-family: 'Satisfy', cursive;
+  font-size: 26px;
+  color: var(--food-gold);
+  text-shadow: 0 2px 10px rgba(255, 183, 3, 0.35);
+  margin-bottom: 4px;
+}
+
+.exact-hero-bold-title {
+  font-size: 44px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.14;
+  letter-spacing: -0.8px;
+  margin: 0 0 12px 0;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.title-awaits-line {
+  position: relative;
+  display: inline-block;
+}
+
+/* Gradient Shimmer on "Awaits You" */
+.gradient-shimmer-text {
+  background: linear-gradient(90deg, #FF6500 0%, #FF9E00 30%, #FFD166 50%, #FF9E00 70%, #FF6500 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerGold 5s linear infinite;
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.swoosh-svg {
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 190px;
+  height: 18px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(255, 123, 0, 0.5));
+}
+
+.exact-hero-subtitle {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 20px 0;
+  max-width: 420px;
+}
+
+/* 3-Pillar Trust Ribbon */
+.exact-trust-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(18, 14, 10, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 10px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.trust-ribbon-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: default;
+}
+
+.trust-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trust-icon.lightning {
+  background: rgba(255, 101, 0, 0.2);
+  color: #FF9E00;
+}
+
+.trust-icon.shield {
+  background: rgba(22, 163, 74, 0.2);
+  color: #4ADE80;
+}
+
+.trust-icon.star {
+  background: rgba(255, 183, 3, 0.2);
+  color: #FFB703;
+}
+
+.trust-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.trust-text strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.trust-text small {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.2;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ========================================================
+   RIGHT COLUMN: FLOATING CLEAN WHITE AUTH FORM CARD
+   ======================================================== */
+
+.exact-auth-right-pane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  background-color: var(--food-cream-bg);
+  background-image: 
+    radial-gradient(circle at 85% 15%, rgba(255, 101, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(255, 183, 3, 0.06) 0%, transparent 50%);
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Glassmorphic Luxury Login Card */
+.exact-auth-card {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 480px;
+  background: var(--food-card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  padding: 38px 44px;
+  box-sizing: border-box;
+  box-shadow: 
+    0 24px 60px rgba(17, 27, 50, 0.08),
+    0 4px 20px rgba(255, 101, 0, 0.04);
+  transition: box-shadow 0.3s ease;
+}
+
+.exact-auth-card:hover {
+  box-shadow: 
+    0 28px 70px rgba(17, 27, 50, 0.1),
+    0 6px 24px rgba(255, 101, 0, 0.06);
+}
+
+/* Card Top Logo Block */
+.card-top-logo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.card-hat-icon {
+  margin-bottom: 4px;
+}
+
+.svg-hat-dark {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 2px 4px rgba(17, 27, 50, 0.08));
+}
+
+.card-brand-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--food-navy-dark);
+  line-height: 1.1;
+  letter-spacing: -0.4px;
+}
+
+.card-brand-title .hub-orange {
+  color: var(--food-orange-pri);
+}
+
+.card-brand-motto-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+  width: 100%;
+  justify-content: center;
+}
+
+.strip-line {
+  height: 1px;
+  width: 42px;
+  background: linear-gradient(90deg, transparent, #CBD5E1, transparent);
+}
+
+.strip-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--food-slate-text);
+  letter-spacing: 0.3px;
+}
+
+/* Heading & Subtitle */
+.card-heading-group {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.card-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--food-navy-dark);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.card-subtitle {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--food-slate-text);
+  margin: 0;
+}
+
+/* Portal Selection Tabs (Customer vs Admin Portal) */
+.exact-portal-toggle-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #F1F3F5;
+  border-radius: 9999px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.exact-portal-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 9999px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #4B5563;
+  transition: color 0.2s ease;
+  z-index: 1;
+}
+
+.exact-portal-tab.active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.active-tab-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--food-orange-gradient);
+  border-radius: 9999px;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+  z-index: -1;
+}
+
+.tab-content-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+/* Quick Demo Credentials Autofill Pill */
+.exact-demo-fill-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--food-peach-light);
+  border: 1.2px solid rgba(255, 101, 0, 0.24);
+  border-radius: 9999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--food-orange-deep);
+  cursor: pointer;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(255, 101, 0, 0.08);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exact-demo-fill-pill:hover {
+  background: #FFE6D1;
+  border-color: rgba(255, 101, 0, 0.4);
+}
+
+.demo-lightning {
+  color: var(--food-orange-pri);
+}
+
+/* Feedback Notifications */
+.exact-auth-error-alert {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #DC2626;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.exact-auth-success-alert {
+  background: #F0FDF4;
+  border: 1px solid #86EFAC;
+  color: #16A34A;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Form Styles */
+.exact-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exact-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exact-input-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--food-navy-dark);
+}
+
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forgot-pass-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--food-orange-pri);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.forgot-pass-btn:hover {
+  color: var(--food-orange-deep);
+  text-decoration: underline;
+}
+
+.exact-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #F9FAFB;
+  border: 1.5px solid var(--food-border);
+  border-radius: 14px;
+  padding: 0 16px;
+  height: 48px;
+  box-sizing: border-box;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exact-input-box:focus-within {
+  background: #ffffff;
+  border-color: var(--food-orange-pri);
+  box-shadow: 0 0 0 3.5px rgba(255, 101, 0, 0.14);
+}
+
+.input-field-icon {
+  color: #9CA3AF;
+  flex-shrink: 0;
+  margin-right: 12px;
+  transition: color 0.2s ease;
+}
+
+.exact-input-box:focus-within .input-field-icon {
+  color: var(--food-orange-pri);
+}
+
+.exact-text-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--food-navy-dark);
+  outline: none;
+  font-family: inherit;
+}
+
+.exact-text-input::placeholder {
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.password-eye-toggle {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.password-eye-toggle:hover {
+  color: var(--food-navy-dark);
+}
+
+/* Submit CTA Button */
+.exact-auth-submit-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--food-orange-gradient);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 101, 0, 0.38);
+  margin-top: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.exact-auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-inner-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-arrow-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--food-orange-pri);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.exact-auth-submit-btn:hover .btn-arrow-circle {
+  transform: translateX(3px);
+}
+
+.btn-loading-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spinner-icon {
+  animation: spinLoader 0.9s linear infinite;
+}
+
+@keyframes spinLoader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Terms Checkbox */
+.exact-terms-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12.5px;
+  color: var(--food-slate-text);
+  margin-top: 4px;
+}
+
+.exact-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-custom-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1.5px solid var(--food-orange-pri);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.exact-checkbox-input:checked + .checkbox-custom-box {
+  background: var(--food-orange-pri);
+}
+
+.check-svg {
+  color: #ffffff;
+}
+
+.terms-text .terms-link {
+  color: var(--food-orange-deep);
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.terms-text .terms-link:hover {
+  color: var(--food-orange-pri);
+}
+
+/* OR Divider */
+.exact-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: #E5E7EB;
+}
+
+.divider-text {
+  font-size: 12px;
+  color: #9CA3AF;
+  text-transform: lowercase;
+}
+
+/* Switch State Row */
+.exact-switch-state-row {
+  text-align: center;
+}
+
+.switch-text {
+  font-size: 13px;
+  color: var(--food-slate-text);
+  margin: 0;
+}
+
+.switch-action-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--food-orange-deep);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  transition: color 0.15s ease;
+}
+
+.switch-action-btn:hover {
+  color: var(--food-orange-pri);
+  text-decoration: underline;
+}
+
+.inline-arrow {
+  transition: transform 0.15s ease;
+}
+
+.switch-action-btn:hover .inline-arrow {
+  transform: translateX(3px);
+}
+
+/* ========================================================
+   RESPONSIVE MEDIA QUERIES
+   ======================================================== */
+
+@media (max-width: 1200px) {
+  .exact-hero-bold-title {
+    font-size: 42px;
+  }
+  .exact-auth-card {
+    padding: 32px 36px;
+  }
+  .exact-auth-left-pane {
+    padding: 40px 40px 36px 44px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .exact-auth-split-wrapper {
+    grid-template-columns: 1fr 1fr;
+  }
+  .exact-hero-bold-title {
+    font-size: 36px;
+  }
+  .exact-trust-ribbon {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .trust-divider {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .exact-auth-viewport {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .exact-auth-split-wrapper {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .exact-auth-left-pane {
+    padding: 32px 24px;
+    height: auto;
+    min-height: 380px;
+  }
+
+  .exact-left-brand-row {
+    margin-top: 10px;
+  }
+
+  .exact-left-hero-copy {
+    margin-top: 20px;
+  }
+
+  .exact-hero-bold-title {
+    font-size: 32px;
+  }
+
+  .exact-auth-right-pane {
+    height: auto;
+    padding: 32px 20px 48px;
+  }
+
+  .exact-auth-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exact-floating-back-btn {
+    top: 14px;
+    left: 14px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .exact-lang-selector-pill {
+    top: 14px;
+    right: 14px;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
+
+  .exact-auth-card {
+    border-radius: 20px;
+    padding: 24px 18px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+
+  .exact-hero-bold-title {
+    font-size: 28px;
+  }
+}

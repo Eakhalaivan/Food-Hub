@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad-female" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="100%" stop-color="#FECDD3" />
+    </linearGradient>
+    <linearGradient id="shirt-grad-female" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+    <linearGradient id="skin-grad-female" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE2D0" />
+      <stop offset="100%" stop-color="#F8C7A9" />
+    </linearGradient>
+    <linearGradient id="hair-grad-female" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#382218" />
+      <stop offset="100%" stop-color="#1F110B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="96" fill="url(#bg-grad-female)" stroke="#FDA4AF" stroke-width="4" />
+
+  <!-- Back Long Flowing Hair -->
+  <path d="M 52 70 C 44 110 50 160 62 186 C 80 196 120 196 138 186 C 150 160 156 110 148 70 C 144 40 126 26 100 26 C 74 26 56 40 52 70 Z" fill="url(#hair-grad-female)" />
+
+  <!-- Shoulders / Clothes (Emerald Green Top) -->
+  <path d="M 28 184 C 36 144 66 130 100 130 C 134 130 164 144 172 184 C 152 196 127 200 100 200 C 73 200 48 196 28 184 Z" fill="url(#shirt-grad-female)" />
+  
+  <!-- Chic V-Neck -->
+  <path d="M 88 130 Q 100 154 112 130 Z" fill="#F8C7A9" />
+
+  <!-- Neck -->
+  <rect x="89" y="104" width="22" height="28" rx="6" fill="#F8C7A9" />
+  <path d="M 89 120 Q 100 126 111 120 Z" fill="#ECAE8C" />
+
+  <!-- Ears & Gold Studs -->
+  <circle cx="70" cy="88" r="7" fill="#F8C7A9" />
+  <circle cx="130" cy="88" r="7" fill="#F8C7A9" />
+  <circle cx="70" cy="94" r="3" fill="#F59E0B" />
+  <circle cx="130" cy="94" r="3" fill="#F59E0B" />
+
+  <!-- Head / Face -->
+  <path d="M 73 74 C 73 54 84 44 100 44 C 116 44 127 54 127 74 C 127 96 116 114 100 114 C 84 114 73 96 73 74 Z" fill="url(#skin-grad-female)" />
+
+  <!-- Front Hair Strands & Bangs -->
+  <path d="M 64 66 C 64 42 78 30 100 30 C 122 30 136 42 136 66 C 136 78 130 92 128 108 C 125 120 128 135 125 150 C 122 135 121 115 123 100 C 124 88 126 78 124 72 C 120 62 110 58 100 62 C 90 58 80 62 76 72 C 74 78 76 88 77 100 C 79 115 78 135 75 150 C 72 135 75 120 72 108 C 70 92 64 78 64 66 Z" fill="url(#hair-grad-female)" />
+
+  <!-- Eyebrows -->
+  <path d="M 78 71 Q 86 67 93 70" stroke="#1F110B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <path d="M 107 70 Q 114 67 122 71" stroke="#1F110B" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+  <!-- Eyes with Eyelashes -->
+  <ellipse cx="85" cy="78" rx="3.5" ry="3.8" fill="#1F110B" />
+  <circle cx="86.5" cy="76.5" r="1.2" fill="#FFFFFF" />
+  <path d="M 81 76 Q 86 73 90 76" stroke="#1F110B" stroke-width="1.5" fill="none" />
+
+  <ellipse cx="115" cy="78" rx="3.5" ry="3.8" fill="#1F110B" />
+  <circle cx="116.5" cy="76.5" r="1.2" fill="#FFFFFF" />
+  <path d="M 110 76 Q 114 73 119 76" stroke="#1F110B" stroke-width="1.5" fill="none" />
+
+  <!-- Subtle Pink Blush -->
+  <ellipse cx="78" cy="88" rx="5" ry="3" fill="#FDA4AF" opacity="0.6" />
+  <ellipse cx="122" cy="88" rx="5" ry="3" fill="#FDA4AF" opacity="0.6" />
+
+  <!-- Nose -->
+  <path d="M 100 78 L 99 88 L 102 88" stroke="#ECAE8C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Pretty Rose Smile -->
+  <path d="M 93 96 Q 100 105 107 96" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <path d="M 94 97 Q 100 102 106 97" fill="#FDA4AF" />
+</svg>

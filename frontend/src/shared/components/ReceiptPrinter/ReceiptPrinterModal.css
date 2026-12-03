@@ -1,0 +1,898 @@
+/* ==========================================================================
+   FOODHUB REALISTIC THERMAL RECEIPT PRINTER MICRO-INTERACTION
+   ========================================================================== */
+
+/* Modal Backdrop */
+.receipt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInPrinterBackdrop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInPrinterBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal Dialog Card */
+.receipt-modal-dialog {
+  width: 100%;
+  max-width: 450px;
+  max-height: 94vh;
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  animation: popPrinterDialog 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+}
+
+@keyframes popPrinterDialog {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ==========================================================================
+   TOP CONTROLS BAR
+   ========================================================================== */
+
+.printer-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #0f172a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.machine-branding {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.printer-brand-icon {
+  font-size: 20px;
+}
+
+.machine-branding strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.2px;
+}
+
+.machine-branding small {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.top-actions-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-sound-toggle.sound-on {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+
+.btn-sound-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.btn-printer-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-printer-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+/* ==========================================================================
+   PHYSICAL THERMAL PRINTER CASING
+   ========================================================================== */
+
+.thermal-printer-unit {
+  position: relative;
+  background: #1e293b;
+  margin: 14px 18px 0 18px;
+  border-radius: 18px;
+  border: 2px solid #334155;
+  border-bottom: 5px solid #0f172a;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4),
+              inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  transition: transform 0.05s ease;
+}
+
+/* Mechanical Jitter / Tremor while feeding paper */
+.thermal-printer-unit.is-jittering {
+  animation: printerMechanicalHum 0.1s linear infinite;
+}
+
+@keyframes printerMechanicalHum {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-0.5px) rotate(-0.15deg); }
+  50% { transform: translateY(0.3px) rotate(0.1deg); }
+  75% { transform: translateY(-0.4px) rotate(0.15deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Printer Faceplate Header */
+.printer-faceplate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border-bottom: 1.5px solid #0f172a;
+  gap: 10px;
+}
+
+/* LED Indicators */
+.printer-led-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.led-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.led-bulb {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.power-led {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.status-led.idle-blue {
+  background: #60a5fa;
+  box-shadow: 0 0 6px #60a5fa;
+}
+
+.status-led.printing-amber {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+  animation: pulseLedAmber 0.4s infinite alternate;
+}
+
+@keyframes pulseLedAmber {
+  from { opacity: 0.5; filter: drop-shadow(0 0 2px #f59e0b); }
+  to { opacity: 1; filter: drop-shadow(0 0 10px #f59e0b); }
+}
+
+.status-led.ready-green {
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.feed-led.feed-active {
+  background: #f8fafc;
+  box-shadow: 0 0 8px #f8fafc;
+  animation: pulseLedAmber 0.25s infinite alternate;
+}
+
+.led-label {
+  font-size: 8px;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+}
+
+/* Mini LCD on Printer */
+.printer-mini-lcd {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 4px 10px;
+  min-width: 130px;
+  text-align: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+
+.lcd-text {
+  font-family: "SF Mono", "Courier New", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+.lcd-text.printing-pulse {
+  color: #fbbf24;
+}
+
+.lcd-text.done-glow {
+  color: #34d399;
+  text-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
+}
+
+/* Hardware Feed Button */
+.btn-hardware-feed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-bottom: 2px solid #020617;
+  color: #e2e8f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: all 0.1s ease;
+}
+
+.btn-hardware-feed:hover:not(:disabled) {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.btn-hardware-feed:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.btn-hardware-feed:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.spin-icon {
+  animation: spinFeed 0.6s linear infinite;
+}
+
+@keyframes spinFeed {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   PAPER EJECTION SLOT (MOUTH)
+   ========================================================================== */
+
+.paper-ejection-slot {
+  position: relative;
+  height: 14px;
+  background: #090d16;
+  border-top: 2px solid #000000;
+  border-bottom: 2px solid #283548;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  z-index: 10;
+}
+
+.slot-dark-cavity {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #000000 0%, #090d16 80%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.roller-bar {
+  width: 10px;
+  height: 4px;
+  background: #334155;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+/* Laser Cut Flash Line */
+.cut-laser-flash {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  height: 3px;
+  background: #38bdf8;
+  box-shadow: 0 0 14px #38bdf8, 0 0 30px #ffffff;
+  animation: cutSweep 0.25s ease-out forwards;
+}
+
+@keyframes cutSweep {
+  0% { transform: scaleX(0); opacity: 1; }
+  50% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* Sparkles on Cut Completion */
+.completion-sparkles-burst {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sparkle-particle {
+  font-size: 16px;
+  animation: popParticle 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.sparkle-particle.p1 { animation-delay: 0.05s; }
+.sparkle-particle.p2 { animation-delay: 0.12s; }
+.sparkle-particle.p3 { animation-delay: 0.18s; }
+
+@keyframes popParticle {
+  0% { transform: translateY(0) scale(0.4); opacity: 0; }
+  50% { transform: translateY(-16px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-24px) scale(0.8); opacity: 0; }
+}
+
+/* ==========================================================================
+   THE THERMAL RECEIPT PAPER
+   ========================================================================== */
+
+.paper-feed-viewport {
+  position: relative;
+  max-height: min(580px, calc(90vh - 200px));
+  min-height: 280px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 16px 36px 16px;
+  display: flex;
+  justify-content: center;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.paper-feed-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+
+.paper-feed-viewport::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 4px;
+}
+
+.paper-feed-viewport::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 4px;
+}
+
+.paper-feed-viewport::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+.thermal-receipt-paper {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #fefefb;
+  color: #18181b;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45),
+              0 2px 6px rgba(0, 0, 0, 0.15);
+  font-family: "Courier Prime", "SF Mono", "Courier New", Courier, monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+  margin-top: -2px;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.25),
+              opacity 0.3s ease, filter 0.3s ease;
+  transform-origin: top center;
+  will-change: clip-path, transform;
+}
+
+/* Cut Released State: Slight drop down */
+.thermal-receipt-paper.cut-released {
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55),
+              0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Paper Torn Away Animation */
+.thermal-receipt-paper.is-torn-away {
+  transform: translateY(40px) rotate(4deg) scale(0.94);
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* Printhead Scanning Beam */
+.thermal-printhead-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 10px #38bdf8;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Serrated Sawtooth Perforation Edge */
+.receipt-perforation-edge {
+  height: 8px;
+  width: 100%;
+  background-color: #fefefb;
+  background-image: radial-gradient(circle at 6px 0, transparent 4px, #fefefb 5px);
+  background-size: 12px 8px;
+  background-repeat: repeat-x;
+}
+
+.receipt-perforation-edge.bottom {
+  background-image: radial-gradient(circle at 6px 8px, transparent 4px, #fefefb 5px);
+}
+
+/* Receipt Content Body */
+.receipt-content-body {
+  padding: 16px 18px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Receipt Brand Header */
+.receipt-brand-header {
+  text-align: center;
+}
+
+.receipt-logo-ascii {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #111827;
+  letter-spacing: -0.2px;
+  margin-bottom: 4px;
+}
+
+.receipt-kitchen-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 3px 0 1px 0;
+  letter-spacing: 0.2px;
+}
+
+.receipt-address-mono {
+  font-size: 10px;
+  color: #475569;
+  margin: 0 0 1px 0;
+}
+
+.receipt-gst-mono {
+  font-size: 9.5px;
+  color: #64748b;
+  margin: 0;
+}
+
+.receipt-divider-dash {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  text-align: center;
+  user-select: none;
+}
+
+.receipt-divider-dots {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  text-align: center;
+  user-select: none;
+}
+
+/* Meta Grid */
+.receipt-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.meta-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.meta-line .label {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 10px;
+}
+
+.meta-line .value {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.meta-line .address-truncate {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+/* Items Table */
+.receipt-items-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.table-header-mono {
+  display: flex;
+  font-size: 10px;
+  font-weight: 800;
+  color: #475569;
+}
+
+.col-qty {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.col-desc {
+  flex-grow: 1;
+}
+
+.col-amt {
+  width: 65px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.item-row-mono {
+  display: flex;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Breakdown & Totals */
+.receipt-totals-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+}
+
+.total-row-mono {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #334155;
+}
+
+.total-row-mono.discount {
+  color: #047857;
+  font-weight: 700;
+}
+
+.total-row-mono.grand-total-line {
+  font-size: 15px;
+  font-weight: 900;
+  color: #09090b;
+  padding: 6px 8px;
+  margin: 4px 0;
+  background: #f1f5f9;
+  border-top: 1.5px dashed #09090b;
+  border-bottom: 1.5px dashed #09090b;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-row-mono.grand-total-line .grand-total-label {
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.total-row-mono.grand-total-line .grand-total-amount {
+  font-size: 16px;
+  font-weight: 900;
+  color: #09090b;
+}
+
+/* Payment Info */
+.receipt-payment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.pay-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #475569;
+}
+
+.pay-line code {
+  font-family: inherit;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.paid-stamp {
+  font-weight: 800;
+  color: #059669;
+}
+
+/* Barcode Simulation */
+.receipt-barcode-wrap {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.simulated-barcode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.barcode-bars {
+  display: flex;
+  align-items: stretch;
+  height: 38px;
+  gap: 1.5px;
+}
+
+.barcode-bars .b {
+  background: #18181b;
+  border-radius: 0.5px;
+}
+
+.barcode-bars .b.w1 { width: 1.5px; }
+.barcode-bars .b.w2 { width: 3px; }
+.barcode-bars .b.w3 { width: 4.5px; }
+.barcode-bars .b.w4 { width: 6px; }
+
+.barcode-digits {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.receipt-footer-tag {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cheers-msg {
+  font-size: 10px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.support-phone {
+  font-size: 9px;
+  color: #64748b;
+  margin: 0;
+}
+
+.eco-friendly {
+  font-size: 8px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ==========================================================================
+   INTERACTIVE ACTION DOCK
+   ========================================================================== */
+
+.printer-dock-actions {
+  padding: 14px 20px;
+  background: #0f172a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dock-left-hint {
+  font-size: 12px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+}
+
+.status-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-hint.printing {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.status-hint.cutting {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.status-hint.complete {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.text-green { color: #10b981; }
+
+.spinner-gear {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  border-top-color: #fbbf24;
+  border-radius: 50%;
+  animation: spinFeed 0.7s linear infinite;
+}
+
+.dock-buttons-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-dock-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-dock-action.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-dock-action.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.btn-dock-action.secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-dock-action.primary {
+  background: linear-gradient(135deg, #FF6500 0%, #E05300 100%);
+  color: #ffffff;
+  margin-left: auto;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+}
+
+.btn-dock-action.primary:hover {
+  background: linear-gradient(135deg, #E05300 0%, #C44300 100%);
+  transform: translateY(-1px);
+}
+
+.btn-dock-action.primary.glow-ready {
+  box-shadow: 0 0 16px rgba(255, 101, 0, 0.65);
+  animation: pulsePrimaryBtn 1.5s infinite alternate;
+}
+
+@keyframes pulsePrimaryBtn {
+  from { box-shadow: 0 0 10px rgba(255, 101, 0, 0.4); }
+  to { box-shadow: 0 0 20px rgba(255, 101, 0, 0.85); }
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .receipt-modal-dialog {
+    max-height: 96vh;
+    border-radius: 20px;
+  }
+
+  .thermal-printer-unit {
+    margin: 10px 10px 0 10px;
+  }
+
+  .paper-feed-viewport {
+    max-height: calc(82vh - 180px);
+    min-height: 280px;
+    padding: 0 10px 32px 10px;
+  }
+
+  .dock-buttons-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-dock-action {
+    width: 100%;
+  }
+
+  .btn-dock-action.primary {
+    margin-left: 0;
+  }
+}

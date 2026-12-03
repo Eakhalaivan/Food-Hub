@@ -18,7 +18,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         <X size={30} />
       </div>
 
-      <h2 className="sidebar-logo">Foodie</h2>
+      <h2 className="sidebar-logo">FoodHub</h2>
 
       <ul>
         <li>

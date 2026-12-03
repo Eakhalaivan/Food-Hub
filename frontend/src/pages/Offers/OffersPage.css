@@ -1,0 +1,1007 @@
+/* ==========================================================================
+   FOODHUB LUXURY OFFERS & VOUCHERS PAGE
+   ========================================================================== */
+
+:root {
+  --offer-orange: #FF6500;
+  --offer-deep-orange: #E05300;
+  --offer-gold: #FFB703;
+  --offer-navy: #111B32;
+  --offer-dark-slate: #1E293B;
+  --offer-cream: #FFF1E5;
+  --offer-warm-bg: #FFFCF8;
+  --offer-border: #E5E7EB;
+  --offer-card-bg: #ffffff;
+}
+
+.offers-page-viewport {
+  min-height: 100vh;
+  background-color: var(--offer-warm-bg);
+  color: var(--offer-navy);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  padding-bottom: 80px;
+}
+
+/* Floating Toast Banner */
+.offers-toast-banner {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: #111B32;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 101, 0, 0.4);
+  animation: slideDownToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDownToast {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-sparkle {
+  color: #FFB703;
+}
+
+/* Main Container */
+.offers-main-container {
+  max-width: 1360px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ==========================================================================
+   HERO BANNER
+   ========================================================================== */
+
+.offers-hero-banner {
+  position: relative;
+  background: linear-gradient(135deg, #111B32 0%, #1c2742 55%, #241a13 100%);
+  border-radius: 28px;
+  padding: 44px 48px;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(17, 27, 50, 0.12);
+  border: 1px solid rgba(255, 101, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.offers-hero-banner::after {
+  content: "";
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 101, 0, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-text-content {
+  position: relative;
+  z-index: 2;
+  max-width: 740px;
+}
+
+.hero-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 101, 0, 0.2);
+  color: #FFB703;
+  border: 1px solid rgba(255, 183, 3, 0.35);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  margin-bottom: 16px;
+}
+
+.hero-badge-tag .bolt-icon {
+  color: #FFB703;
+}
+
+.hero-main-title {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.9px;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+}
+
+.highlight-gradient {
+  background: linear-gradient(90deg, #FF6500 0%, #FF9E00 50%, #FFD166 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.hero-metrics-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.metric-pill .text-orange { color: #FF6500; }
+.metric-pill .text-blue { color: #60A5FA; }
+.metric-pill .text-green { color: #34D399; }
+
+/* Hero Voucher Stamp Card */
+.hero-voucher-stamp-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px dashed rgba(255, 183, 3, 0.5);
+  border-radius: 24px;
+  padding: 26px 28px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.stamp-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF6500 0%, #FFB703 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(255, 101, 0, 0.35);
+}
+
+.stamp-details strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.stamp-details small {
+  font-size: 12px;
+  color: #CBD5E1;
+}
+
+.btn-stamp-action {
+  background: #FF6500;
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-stamp-action:hover {
+  background: #E05300;
+  transform: translateY(-1px);
+}
+
+.btn-open-fullscreen-offers {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 9999px;
+  padding: 7px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btn-open-fullscreen-offers:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   FILTER BAR
+   ========================================================================== */
+
+.offers-filter-bar {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 20px rgba(17, 27, 50, 0.04);
+  border: 1px solid var(--offer-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filter-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+
+.offer-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #F8FAFC;
+  border: 1.2px solid #E2E8F0;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.offer-tab-btn:hover {
+  background: #FFF1E5;
+  border-color: #FED7AA;
+  color: #FF6500;
+  transform: translateY(-1px);
+}
+
+.offer-tab-btn.active {
+  background: #FF6500;
+  border-color: #FF6500;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.3);
+}
+
+.offer-tab-btn .tab-count {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.offer-tab-btn.active .tab-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.filter-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  color: #64748B;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.active-applied-badge {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PERFORATED COUPON TICKETS GRID
+   ========================================================================== */
+
+.coupons-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 24px;
+}
+
+.coupon-ticket-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid var(--offer-border);
+  box-shadow: 0 4px 16px rgba(17, 27, 50, 0.04);
+  display: flex;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.coupon-ticket-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(17, 27, 50, 0.09);
+  border-color: rgba(255, 101, 0, 0.3);
+}
+
+/* Left Stub */
+.ticket-stub-col {
+  width: 140px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  background: #FFF8F3;
+  flex-shrink: 0;
+  border-right: 1px dashed #FED7AA;
+}
+
+.coupon-ticket-card.badge-orange .ticket-stub-col { background: #FFF7ED; }
+.coupon-ticket-card.badge-gold .ticket-stub-col { background: #FEFCE8; }
+.coupon-ticket-card.badge-emerald .ticket-stub-col { background: #ECFDF5; }
+.coupon-ticket-card.badge-blue .ticket-stub-col { background: #EFF6FF; }
+.coupon-ticket-card.badge-purple .ticket-stub-col { background: #FAF5FF; }
+.coupon-ticket-card.badge-green .ticket-stub-col { background: #F0FDF4; }
+
+.stub-badge-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(17, 27, 50, 0.07);
+  color: #334155;
+}
+
+.stub-discount-title {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #111827;
+  margin: 12px 0;
+}
+
+.coupon-ticket-card.badge-orange .stub-discount-title { color: #EA580C; }
+.coupon-ticket-card.badge-gold .stub-discount-title { color: #CA8A04; }
+.coupon-ticket-card.badge-emerald .stub-discount-title { color: #059669; }
+.coupon-ticket-card.badge-blue .stub-discount-title { color: #2563EB; }
+.coupon-ticket-card.badge-purple .stub-discount-title { color: #7C3AED; }
+
+.stub-expiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+/* Perforation Divider with Circular Notches */
+.ticket-perforation-divider {
+  position: relative;
+  width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.ticket-perforation-divider .notch {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--offer-warm-bg);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+  left: -10px;
+}
+
+.ticket-perforation-divider .notch.top {
+  top: -10px;
+}
+
+.ticket-perforation-divider .notch.bottom {
+  bottom: -10px;
+}
+
+/* Right Body */
+.ticket-body-col {
+  padding: 22px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.coupon-subtitle {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 6px 0;
+}
+
+.coupon-description {
+  font-size: 13px;
+  color: #64748B;
+  line-height: 1.45;
+  margin: 0 0 16px 0;
+}
+
+.coupon-code-interaction-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-pill .tag-icon {
+  color: #FF6500;
+}
+
+.code-pill code {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #0F172A;
+  background: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+}
+
+.btn-copy-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.btn-copy-code:hover {
+  color: #FF6500;
+  background: #FFF1E5;
+}
+
+.btn-apply-coupon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FF6500;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-apply-coupon:hover {
+  background: #E05300;
+}
+
+.btn-apply-coupon.applied {
+  background: #059669;
+}
+
+.ticket-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.btn-toggle-terms {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-toggle-terms:hover {
+  color: #0F172A;
+}
+
+.chevron-terms {
+  transition: transform 0.2s ease;
+}
+
+.chevron-terms.open {
+  transform: rotate(180deg);
+}
+
+.ticket-terms-accordion {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  font-size: 11.5px;
+  color: #475569;
+  line-height: 1.45;
+  animation: fadeInAccordion 0.2s ease forwards;
+}
+
+@keyframes fadeInAccordion {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   VIP LOYALTY & REFERRALS SECTION
+   ========================================================================== */
+
+.offers-vip-referral-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* VIP Card */
+.vip-points-luxury-card {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid rgba(255, 183, 3, 0.3);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.vip-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vip-crown {
+  font-size: 26px;
+}
+
+.vip-card-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: #ffffff;
+}
+
+.vip-card-header small {
+  color: #FFB703;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.vip-balance-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 8px 0;
+}
+
+.points-number {
+  font-size: 46px;
+  font-weight: 900;
+  color: #FFB703;
+  line-height: 1;
+}
+
+.points-meta strong {
+  display: block;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.points-meta span {
+  font-size: 12.5px;
+  color: #94A3B8;
+}
+
+.vip-explainer {
+  font-size: 13px;
+  color: #CBD5E1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.btn-redeem-vip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(90deg, #FF6500 0%, #E05300 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 101, 0, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-redeem-vip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 101, 0, 0.45);
+}
+
+/* Referral Card */
+.referral-rewards-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  border: 1px solid var(--offer-border);
+  box-shadow: 0 4px 20px rgba(17, 27, 50, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.referral-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.referral-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #FFF1E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.referral-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 4px 0;
+}
+
+.referral-header p {
+  font-size: 13.5px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.referral-share-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.share-code-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #F8FAFC;
+  border: 1.5px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+
+.share-code-pill code {
+  font-size: 18px;
+  font-weight: 900;
+  color: #FF6500;
+  letter-spacing: 1px;
+}
+
+.btn-copy-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FF6500;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-copy-ref:hover {
+  background: #E05300;
+}
+
+.share-buttons-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-share-social {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s ease;
+}
+
+.btn-share-social.whatsapp {
+  background: #25D366;
+  color: #ffffff;
+}
+
+.btn-share-social.whatsapp:hover {
+  background: #1EBE5D;
+}
+
+.btn-share-social.generic {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #E2E8F0;
+}
+
+.btn-share-social.generic:hover {
+  background: #E2E8F0;
+}
+
+/* ==========================================================================
+   BANK PARTNERS SECTION
+   ========================================================================== */
+
+.bank-partners-section {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 32px;
+  border: 1px solid var(--offer-border);
+  box-shadow: 0 4px 20px rgba(17, 27, 50, 0.04);
+}
+
+.bank-partners-header h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 4px 0;
+}
+
+.bank-partners-header p {
+  font-size: 13.5px;
+  color: #64748B;
+  margin: 0 0 20px 0;
+}
+
+.bank-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.bank-card-item {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.bank-card-item:hover {
+  background: #FFF1E5;
+  border-color: #FED7AA;
+  transform: translateY(-2px);
+}
+
+.bank-logo {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bank-logo.hdfc { color: #004C8F; }
+.bank-logo.icici { color: #B92D00; }
+.bank-logo.paytm { color: #00BAF2; }
+.bank-logo.cred { color: #111827; }
+
+.bank-card-item strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.bank-card-item small {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+/* ==========================================================================
+   BOTTOM CTA
+   ========================================================================== */
+
+.offers-bottom-cta {
+  background: linear-gradient(135deg, #FF6500 0%, #E05300 100%);
+  border-radius: 24px;
+  padding: 36px 44px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 10px 30px rgba(255, 101, 0, 0.25);
+}
+
+.offers-bottom-cta h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+
+.offers-bottom-cta p {
+  font-size: 14px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.btn-explore-restaurants {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #FF6500;
+  border: none;
+  border-radius: 9999px;
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-explore-restaurants:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .offers-hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-voucher-stamp-card {
+    width: 100%;
+    min-width: unset;
+  }
+  .coupons-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+  .offers-vip-referral-grid {
+    grid-template-columns: 1fr;
+  }
+  .bank-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .offers-hero-banner {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+  .hero-main-title {
+    font-size: 26px;
+  }
+  .coupon-ticket-card {
+    flex-direction: column;
+  }
+  .ticket-stub-col {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px dashed #FED7AA;
+    padding: 16px;
+  }
+  .ticket-perforation-divider {
+    display: none;
+  }
+  .bank-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .offers-bottom-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 20px;
+  }
+}
